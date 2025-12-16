@@ -56,3 +56,22 @@ function getFirstRepeatingEl(arr) {
 }
 console.log(getFirstRepeatingEl([1, 1, 0, 3, 12])); // Output: 1
 console.log(getFirstRepeatingEl([0, 5, 3, 4, 5, 0])); // Output: 5
+
+
+// 4th Solution; Kadane’s Algorithm
+function maxSubArrSum(arr) {
+    let maxSum = -Infinity;
+    let currentSum = 0;
+    for (const n of arr) {
+        currentSum += n;
+        if (currentSum > maxSum) {
+            maxSum = currentSum;
+        }
+        if (currentSum < 0) {
+            currentSum = 0;
+        }
+    }
+    return maxSum;
+}
+console.log(maxSubArrSum([-2,1,-3,4,-1,2,1,-5,4])); // Output: 6
+console.log(maxSubArrSum([5,4,-1,7,8])); // Output: 23
