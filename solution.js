@@ -27,3 +27,32 @@ function moveZerosToEnd(arr) {
 }
 console.log(moveZerosToEnd([0, 1, 0, 3, 12])); // Output: [1, 3, 12, 0, 0]
 console.log(moveZerosToEnd([0, 0, 1])); // Output: [1, 0, 0]   
+
+
+// 3rd Solution;
+function getFirstRepeatingEl(arr) {
+  const newArr = [];
+
+  for (const el of arr) {
+    if(newArr.includes(el)) return el;
+    newArr.push(el);
+  }
+  return null;
+
+}
+console.log(getFirstRepeatingEl([1, 1, 0, 3, 12])); // Output: 1
+console.log(getFirstRepeatingEl([0, 5, 3, 4, 5, 0])); // Output: 5
+
+// 3rd Solution; Optimized
+function getFirstRepeatingEl(arr) {
+  const elementExists = {};
+
+  for (const el of arr) {
+    if(elementExists[el]) return el;
+    elementExists[el] = true;
+  }
+  return null;
+
+}
+console.log(getFirstRepeatingEl([1, 1, 0, 3, 12])); // Output: 1
+console.log(getFirstRepeatingEl([0, 5, 3, 4, 5, 0])); // Output: 5
